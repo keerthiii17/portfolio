@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Keerthi Sri S B | AI/ML Engineer</title>
+  <!-- Google Fonts - Aesthetic modern fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS CSS (animate on scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', 'Space Grotesk', sans-serif;
+      background: #0a0c12;
+      color: #eef5ff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Neural network / particle background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 30%, #0b1120, #03060c);
+    }
+
+    .particle-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(rgba(0, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* custom neon scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f121b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c3e9e;
+      border-radius: 10px;
+    }
+
+    /* glassmorphism mix */
+    .glass-card {
+      background: rgba(20, 25, 45, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 2rem;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: #0ef;
+      box-shadow: 0 0 18px rgba(0, 238, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    /* sticky navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(8, 12, 25, 0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', monospace;
+      background: linear-gradient(135deg, #aaffff, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #e0e7ff;
+      font-weight: 500;
+      font-family: 'Outfit', sans-serif;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #0ef;
+      text-shadow: 0 0 5px #0ef;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 6%;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+    .profile-img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0ef;
+      box-shadow: 0 0 25px #0ef4;
+      transition: 0.3s;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(to right, #fff, #4f9eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .typed-text {
+      font-size: 1.8rem;
+      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      color: #7ad0ff;
+      min-height: 4rem;
+    }
+    .bio {
+      max-width: 700px;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #cbd5ff;
+      line-height: 1.6;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary, .btn-outline {
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0b5b9e, #1e3a8a);
+      border: 1px solid #0ef;
+      color: white;
+      box-shadow: 0 4px 15px #0ef3;
+    }
+    .btn-outline {
+      border: 1.5px solid #0ef;
+      color: #0ef;
+      background: transparent;
+    }
+    .btn-primary:hover, .btn-outline:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px #0ef;
+    }
+
+    /* cards grid */
+    .skills-grid, .projects-grid, .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .skill-card, .project-card, .service-card {
+      background: rgba(18, 22, 40, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      transition: 0.25s;
+      border: 1px solid rgba(0, 238, 255, 0.2);
+    }
+    .skill-card:hover, .project-card:hover, .service-card:hover {
+      border-color: #0ef;
+      box-shadow: 0 8px 28px rgba(0, 180, 255, 0.2);
+      transform: translateY(-6px);
+    }
+    .skill-card h3, .project-card h3, .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .skill-tags span {
+      background: rgba(0, 200, 255, 0.15);
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      border-left: 2px solid #0ef;
+    }
+
+    /* progress style */
+    .progress-item {
+      margin: 12px 0;
+    }
+    .progress-label {
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    .progress-bar-bg {
+      background: #1e2a47;
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0ef, #3b82f6);
+      border-radius: 20px;
+    }
+
+    /* timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto;
+    }
+    .timeline-item {
+      background: rgba(20, 28, 48, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #0ef;
+    }
+    .timeline-item h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+    .project-tech span {
+      background: #142c4c;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 400;
+    }
+    .card-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card-buttons a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: #0ef;
+      font-weight: 500;
+    }
+
+    /* contact section without form */
+    .contact-simple {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      background: rgba(20, 25, 45, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    .contact-info-simple p {
+      margin: 1rem 0;
+      font-size: 1.2rem;
+      font-family: 'Outfit', sans-serif;
+    }
+    .contact-info-simple i {
+      margin-right: 12px;
+      color: #0ef;
+    }
+    .social-icons {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 2rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: #0ef;
+      text-shadow: 0 0 12px #0ef;
+      transform: translateY(-3px);
+    }
+
+    /* aesthetic dynamic moving gradient text for headings */
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #6ee7ff, #3b82f6, #a855f7);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientMove 8s ease infinite;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* dynamic moving underline effect on section titles */
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #0ef, #a855f7, #0ef);
+      background-size: 200% auto;
+      animation: shimmer 2s linear infinite;
+      border-radius: 3px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* additional hover micro-interactions */
+    .project-card, .skill-card, .service-card {
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #0ef2;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 800px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      section {
+        padding: 3rem 5%;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+    }
+
+    /* animated cursor effect */
+    .cursor-follower {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border: 2px solid #0ef;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: 0.08s linear;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor-follower" id="cursor"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="particle-overlay"></div>
+
+<!-- Sticky Navbar -->
+<nav class="navbar">
+  <div class="logo">KS</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home">
+    <div class="container hero" data-aos="fade-up">
+      <img class="profile-img" src="https://i.postimg.cc/XvL278XC/C10342-29-03-2026-jpg.jpg" alt="Keerthi Sri S B">
+      <h1>Keerthi Sri S B</h1>
+      <div class="typed-text" id="typedRole"></div>
+      <p class="bio">AI/ML student with hands-on experience in building machine learning pipelines, data processing, and intelligent systems. Focused on applying AI techniques to build scalable, real-world and production-ready solutions.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn-primary"><i class="fas fa-code-branch"></i> View Projects</a>
+        <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container" data-aos="fade-right">
+      <h2 class="section-title">About <span style="color:#0ef;">Me</span></h2>
+      <div class="glass-card" style="padding:2rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:space-between;">
+          <div><i class="fas fa-graduation-cap" style="color:#0ef;"></i> <strong>Education</strong><br>B.E CSE (AI & ML)<br>KPR Institute of Engineering and Technology<br>Expected Graduation: 2027</div>
+          <div><i class="fas fa-heart" style="color:#0ef;"></i> <strong>Passion</strong><br>AI/ML solving real-world problems<br>LLMs, multimodal AI & scalable systems</div>
+        </div>
+        <p style="margin-top:1.5rem;">🔍 I'm deeply fascinated by the intersection of large language models, multimodal understanding, and efficient MLOps. I love transforming raw data into intelligent products that make an impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section (categorized glassmorphism with progress indicators) -->
+  <section id="skills">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">Technical <span style="color:#0ef;">Skills</span></h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3><i class="fas fa-brain"></i> ML & Deep Learning</h3>
+          <div class="skill-tags"><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>TensorFlow</span><span>PyTorch</span><span>Computer Vision</span><span>NLP</span><span>Transfer Learning</span></div>
+          <div class="progress-item"><div class="progress-label">Deep Learning</div><div class="progress-bar-bg"><div class="progress-fill" style="width:88%"></div></div></div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-microphone-alt"></i> LLM & Multimodal</h3>
+          <div class="skill-tags"><span>LLMs</span><span>RAG</span><span>Vector Embeddings</span><span>Semantic Search</span><span>Multimodal AI</span></div>
+          <div class="progress-item"><div class="progress-label">RAG Systems</div><div class="progress-bar-bg"><div class="progress-fill" style="width:85%"></div></div></div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-cloud-upload-alt"></i> MLOps & Deployment</h3>
+          <div class="skill-tags"><span>ML Pipelines</span><span>Docker (Basics)</span><span>Experimentation</span><span>Git</span><span>Gradio</span><span>Hugging Face</span></div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-code"></i> Backend & APIs</h3>
+          <div class="skill-tags"><span>FastAPI</span><span>REST APIs</span><span>Python</span></div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-cogs"></i> Core Concepts</h3>
+          <div class="skill-tags"><span>Data Structures</span><span>OOP</span><span>Algorithms</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section (Vertical Timeline) -->
+  <section id="experience">
+    <div class="container" data-aos="fade-left">
+      <h2 class="section-title">Experience <span style="color:#0ef;">Journey</span></h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>🤖 Machine Learning Intern</h3>
+          <p><i>Lennox India Technology Center Pvt Ltd</i> (June 2025 – July 2025)</p>
+          <ul style="margin-left:1.2rem; margin-top:0.5rem;">
+            <li>Built regression models to predict stress at pipe bends</li>
+            <li>Processed & cleaned 98K+ records, feature engineering, R²/MAE evaluation</li>
+            <li>Developed end-to-end ML pipeline</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <h3>☕ Java Development Intern</h3>
+          <p><i>OctaNet Services Pvt Ltd</i> (Jan 2025 – Feb 2025)</p>
+          <ul><li>Developed Java apps using OOP (inheritance, polymorphism, encapsulation)</li>
+          <li>Console-based programs, data structures & problem solving</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section - Only GitHub buttons, no demo tags, no WanderWise GitHub -->
+  <section id="projects">
+    <div class="container" data-aos="zoom-in">
+      <h2 class="section-title">Featured <span style="color:#0ef;">Projects</span></h2>
+      <div class="projects-grid">
+        <!-- Project 1 - Has live demo link -->
+        <div class="project-card">
+          <h3>🧠 AI-Based Brain Tumor Detection</h3>
+          <p>Deep learning model using MobileNetV2 for MRI classification, Grad-CAM explainability, deployed with Gradio & Hugging Face.</p>
+          <div class="project-tech"><span>Python</span><span>TensorFlow</span><span>MobileNetV2</span><span>CNN</span><span>Grad-CAM</span><span>Gradio</span><span>Hugging Face</span></div>
+          <div class="card-buttons">
+            <a href="https://github.com/keerthiii17/multimodal-video-intelligence" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://keerthisrisb-brain-tumor-classification.hf.space" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+        <!-- Project 2 - Only GitHub -->
+        <div class="project-card">
+          <h3>🎥 Multimodal Video RAG (In Progress)</h3>
+          <p>Video understanding using speech-to-text + frame extraction, RAG pipeline with vector embeddings & semantic search, FastAPI backend.</p>
+          <div class="project-tech"><span>Python</span><span>FastAPI</span><span>RAG</span><span>Vector Embeddings</span><span>Semantic Search</span><span>CV</span><span>NLP</span></div>
+          <div class="card-buttons">
+            <a href="https://github.com/keerthiii17/brain-tumor-detection-app" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <!-- Project 3 - Only GitHub -->
+        <div class="project-card">
+          <h3>🌤️ Weather App - REST API</h3>
+          <p>Fetches real-time weather data, dynamic UI using React.js, responsive design.</p>
+          <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>REST APIs</span><span>Git</span></div>
+          <div class="card-buttons">
+            <a href="https://github.com/keerthiii17/weatherapp" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <!-- Project 4 - No GitHub button at all -->
+        <div class="project-card">
+          <h3>✈️ WanderWise Trip Cost Predictor</h3>
+          <p>Predicts travel costs using regression & ML models, data analysis techniques to assist travel planning.</p>
+          <div class="project-tech"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span><span>Regression</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container" data-aos="fade-up">
+      <h2 class="section-title">Expertise <span style="color:#0ef;">Services</span></h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-microchip fa-2x" style="color:#0ef;"></i><h3>ML Model Development</h3><p>Custom ML solutions, regression, classification, deep learning models.</p></div>
+        <div class="service-card"><i class="fas fa-robot fa-2x" style="color:#0ef;"></i><h3>AI Solution Design</h3><p>End-to-end AI architecture & prototyping for intelligent systems.</p></div>
+        <div class="service-card"><i class="fas fa-server fa-2x" style="color:#0ef;"></i><h3>Backend API (FastAPI)</h3><p>RESTful APIs, integration of ML models with robust backends.</p></div>
+        <div class="service-card"><i class="fas fa-language fa-2x" style="color:#0ef;"></i><h3>LLM & RAG Systems</h3><p>Conversational AI, document Q&A, semantic search pipelines.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section without form -->
+  <section id="contact">
+    <div class="container" data-aos="fade-right">
+      <h2 class="section-title">Let's <span style="color:#0ef;">Connect</span></h2>
+      <div class="contact-simple">
+        <div class="contact-info-simple">
+          <p><i class="fas fa-envelope"></i> keerthisrisritharan@gmail.com</p>
+          <p><i class="fas fa-phone-alt"></i> 6380889471</p>
+          <div class="social-icons">
+            <a href="https://www.linkedin.com/in/keerthisrisb" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/keerthiii17" target="_blank"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Keerthi Sri S B</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  // Animated Typing Effect
+  const roles = ["AI Engineer", "ML Developer", "LLM Engineer"];
+  let idx = 0, charIdx = 0;
+  const typedSpan = document.getElementById("typedRole");
+  function typeEffect() {
+    if (charIdx < roles[idx].length) {
+      typedSpan.textContent += roles[idx].charAt(charIdx);
+      charIdx++;
+      setTimeout(typeEffect, 120);
+    } else {
+      setTimeout(eraseEffect, 1800);
+    }
+  }
+  function eraseEffect() {
+    if (charIdx > 0) {
+      typedSpan.textContent = roles[idx].substring(0, charIdx-1);
+      charIdx--;
+      setTimeout(eraseEffect, 60);
+    } else {
+      idx = (idx + 1) % roles.length;
+      setTimeout(typeEffect, 200);
+    }
+  }
+  typeEffect();
+
+  // Neural network / particle canvas background
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let points = [];
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initPoints();
+  }
+  function initPoints() {
+    points = [];
+    const count = 85;
+    for(let i=0;i<count;i++) {
+      points.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2 + 1,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.3,
+      });
+    }
+  }
+  function drawNetwork() {
+    if(!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#03060c";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for(let p of points) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+      ctx.fillStyle = "#0ef8";
+      ctx.fill();
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.x < 0) p.x = canvas.width;
+      if(p.x > canvas.width) p.x = 0;
+      if(p.y < 0) p.y = canvas.height;
+      if(p.y > canvas.height) p.y = 0;
+    }
+    // draw connections
+    for(let i=0;i<points.length;i++) {
+      for(let j=i+1;j<points.length;j++) {
+        const dx = points[i].x - points[j].x;
+        const dy = points[i].y - points[j].y;
+        const dist = Math.hypot(dx, dy);
+        if(dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(points[i].x, points[i].y);
+          ctx.lineTo(points[j].x, points[j].y);
+          ctx.strokeStyle = `rgba(0, 200, 255, ${0.2 - dist/600})`;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawNetwork);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  drawNetwork();
+
+  // Animated Cursor follower
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.addEventListener('mouseleave', () => {
+    cursor.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    cursor.style.opacity = '0.6';
+  });
+
+  // smooth scroll + active nav highlight
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      if(pageYOffset >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = '#e0e7ff';
+      if(link.getAttribute('href') === `#${current}`) link.style.color = '#0ef';
+    });
+  });
+</script>
+</body>
+</html>
